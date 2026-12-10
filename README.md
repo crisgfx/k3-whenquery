@@ -1,42 +1,42 @@
-![Kirby WhenQuery — Conditionally show fields. Better.](.github/banner.png)
+<img width="1280" height="640" alt="Kirby WhenQuery — Extended when conditions for Kirby Panel fields." src=".github/banner.png" />
 
 # WhenQuery
 
-Conditionally show fields. Better.
+Extended when conditions for Kirby Panel fields.
 
 ## Requirements
 
 - **Kirby:** `6.0+`
 - **PHP:** `8.3+`
 
-> For Kirby 3-5, use version `0.5`.
+> For Kirby 3-5, use version [`0.5`](https://github.com/rasteiner/k3-whenquery).
 
 ## Installation
 
 ### Download
 
-Download and copy this repository to `/site/plugins/k3-whenquery`.
+Download and copy this repository to `site/plugins/whenquery`.
 
 ### Composer
 
-```
-composer require rasteiner/k3-whenquery
+```bash
+composer require crisgfx/kirby-whenquery
 ```
 
+### Git Submodule
 
-### Git submodule
-
-```
-git submodule add https://github.com/rasteiner/whenquery.git site/plugins/k3-whenquery
+```bash
+git submodule add https://github.com/crisgfx/kirby-whenquery.git site/plugins/whenquery
 ```
 
 ### Manual Installation
 
-Download or clone this repository into `/site/plugins/k3-whenquery`.
+Download or clone this repository into `site/plugins/whenquery`.
 
 ## Use
 
-Add a `whenQuery` property to your fields and sections. The expression in this query will be evaluated in real time in the browser to **hide** the section or field when it evaluates to a *falsy* value. 
+Add a `whenQuery` property to your fields and sections.  
+The expression in this query will be evaluated in real time in the browser to **hide** the section or field when it evaluates to a *falsy* value. 
 
 ```yml
 title: Woofler page
@@ -101,7 +101,7 @@ Member Access is always "optional": it does never throw an error if you access a
 In short, `.` behaves like javascript's `?.` and `a[something]` behaves like `a?.[something]`. 
 
 The search operator `=~` is a multifunction tool: it behaves differently depending on the type of its operands:
-	
+
 | Example               | Operands         | Description                                                           |
 |:----------------------|:-----------------|:----------------------------------------------------------------------|
 | `"string" =~ "tri"`   | string on string | returns `true` if a string contains another                           |
@@ -109,7 +109,7 @@ The search operator `=~` is a multifunction tool: it behaves differently dependi
 | `[a,b,c] =~ [b,c]`    | array on array   | returns `true` if RHS elements are present in LHS array               |
 | `12 =~ 2`             | number on number | returns `true` if "left" is divisible by "right" (`left % right = 0`) |
 | `"string" =~ /inG$/i` | regex on string  | returns `true` if the string matches the regex                        |
-	
+
 There's also support for String, Number, Boolean (`true`, `false`), Object and Array literals. 
  
 #### Array operators
@@ -254,11 +254,11 @@ fields:
     whenQuery: date && _status = 'listed'
 ```
 
-## Known issues
+## How it works
 
-- [x] ~~This plugin extends and replaces the default `Blocks` and `Layout` field types.  
-	This means that it is not compatible with other plugins that do the same.~~  
-	*(SOLVED in `v1.0`)*
+- **Backend:** The `whenQuery` prop is added dynamically during `system.loadPlugins:after` by generating a lightweight subclass for every extendable field class and writing it to Kirby's cache folder (avoiding `eval()`).  
+  This is OPcache-friendly, invalidates automatically whenever a field's parent class changes, and resolves conflicts with custom `Blocks` and `Layout` plugins from `v0.5`.
+- **Frontend:** The plugin hooks cleanly into `$helper.field.isVisible` to evaluate queries in real time.
 
 ## Development
 
@@ -268,26 +268,26 @@ Requires PHP 8.3 or later, Composer, Node.js 24 or later, and pnpm.
 
 1. Clone the repository and install dependencies:
 
-	 ```bash
-	 composer install
-	 pnpm install
-	 ```
+    ```bash
+    composer install
+    pnpm install
+    ```
 
-	 *(Running `pnpm install` automatically activates the Git pre-commit hook in `scripts/pre-commit`.)*
+    *(Running `pnpm install` automatically activates the Git pre-commit hook in `scripts/pre-commit`.)*
 
-2. Run the built-in PHP server, or Your server of choice:
+2. Run the built-in PHP server, or your server of choice:
 
-	```bash
-	composer start
-	```
+    ```bash
+    composer start
+    ```
 
-	*(Visiting `http://localhost:8000` will open the panel.)*
+    *(Visiting `http://localhost:8000` will open the panel.)*
 
 3. Start the development server:
 
-	```bash
-	pnpm dev
-	```
+    ```bash
+    pnpm dev
+    ```
 
 ### Code Style & Testing
 
@@ -296,10 +296,11 @@ You can also run the checks manually:
 
 ```bash
 # PHP
-composer cscheck        # Check PHP code style
+composer cscheck        # Check PHP code style & YAML/JSON config
 composer csfix          # Fix PHP code style
+composer yamllint       # Validate YAML & JSON files
 
-# Panel (TypeScript & Vue)
+# Frontend (Panel)
 pnpm format:check       # Check formatting
 pnpm format             # Format files
 pnpm lint               # Lint
@@ -310,7 +311,16 @@ pnpm build              # Build production assets
 
 ### Contributing
 
-1. Fork the repository and create a new branch.
-2. Make your changes and ensure tests pass (`pnpm test`).
-3. Commit your changes—the pre-commit hook will format and lint your staged files automatically.
+1. Fork the repository and create a new branch (`fix/...` or `feat/...`).
+2. Keep pull requests focused on a single bug fix or feature, and include unit tests (`pnpm test`).
+3. Commit your changes (ideally using [Conventional Commits](https://www.conventionalcommits.org)); the pre-commit hook will format and lint your staged files automatically.
 4. Open a pull request.
+
+## Credits
+
+Originally created by [Roman Steiner](https://github.com/rasteiner) as [`rasteiner/k3-whenquery`](https://github.com/rasteiner/k3-whenquery).  
+Maintained for Kirby 6+ by [Cris](https://github.com/crisgfx).
+
+## License
+
+[MIT](./LICENSE)

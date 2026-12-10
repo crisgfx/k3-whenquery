@@ -3,16 +3,16 @@ use Kirby\Cms\App;
 use Kirby\Filesystem\F;
 
 load([
-	'Rasteiner\GlobalProp\HasWhenQuery' => 'src/lib/classes/HasWhenQuery.php'
+	'CrisGfx\GlobalProp\HasWhenQuery' => 'src/lib/classes/HasWhenQuery.php'
 ], __DIR__);
 
-App::plugin('rasteiner/whenquery', [
+App::plugin('crisgfx/whenquery', [
 	'hooks' => [
 		// Runs after all plugins register their fields so both core and
 		// third-party field classes receive the `whenQuery` prop.
 		'system.loadPlugins:after' => function () {
-			$dir       = kirby()->root('cache') . '/rasteiner/whenquery';
-			$namespace = 'Rasteiner\\GlobalProp\\Dynamic';
+			$dir       = kirby()->root('cache') . '/crisgfx/whenquery';
+			$namespace = 'CrisGfx\\GlobalProp\\Dynamic';
 			$wrapped   = [];
 
 			foreach (kirby()->extensions('fields') as $type => $class) {
@@ -41,7 +41,7 @@ App::plugin('rasteiner/whenquery', [
 
 					class $name extends \\$class
 					{
-						use \\Rasteiner\\GlobalProp\\HasWhenQuery;
+						use \\CrisGfx\\GlobalProp\\HasWhenQuery;
 					}
 
 					PHP;

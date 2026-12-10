@@ -1,13 +1,20 @@
 {
-	"name": "rasteiner/k3-whenquery",
-	"description": "Conditionally show fields. Better.",
+	"name": "crisgfx/kirby-whenquery",
+	"description": "Extended when conditions for Kirby Panel fields.",
 	"type": "kirby-plugin",
 	"version": "1.0.0",
 	"license": "MIT",
+	"homepage": "https://github.com/crisgfx/kirby-whenquery",
 	"authors": [
 		{
 			"name": "Roman Steiner",
-			"email": "roman@toastlab.ch"
+			"email": "roman@toastlab.ch",
+			"role": "Creator"
+		},
+		{
+			"name": "Cris",
+			"homepage": "https://cris.graphics",
+			"role": "Maintainer"
 		}
 	],
 	"keywords": [
@@ -49,6 +56,6 @@
 		"kirby": {
 			"compatible": "^6.0"
 		},
-		"installer-name": "k3-whenquery"
+		"installer-name": "whenquery"
 	}
 }

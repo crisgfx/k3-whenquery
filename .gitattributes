@@ -28,5 +28,4 @@
 
 # Quality assurance
 /.php-cs-fixer.* export-ignore
-/phpunit.xml.dist export-ignore
 /tests/ export-ignore

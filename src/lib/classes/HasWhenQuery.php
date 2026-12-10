@@ -1,11 +1,12 @@
 <?php
 
-namespace Rasteiner\GlobalProp;
+namespace CrisGfx\GlobalProp;
 
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
 use Kirby\Cms\User;
+use Kirby\Form\Field;
 use Kirby\Reflection\Attributes\Prop;
 
 /**
@@ -46,6 +47,7 @@ trait HasWhenQuery
 			return [];
 		}
 
+		/** @var Field $this */
 		$model = $this->model();
 
 		return match (true) {

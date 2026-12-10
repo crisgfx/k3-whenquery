@@ -2,35 +2,53 @@
 set -e
 
 php=()
-frontend=()
-yaml=()
+format=()
+lint=()
+config=()
+build=false
 
 # Group staged files by toolchain
 while read -r file; do
 	case "$file" in
 		*.php) php+=("$file") ;;
-		*.ts|*.vue|*.js|*.json|*.css) frontend+=("$file") ;;
-		*.yml|*.yaml) frontend+=("$file"); yaml+=("$file") ;;
+		*.ts|*.vue|*.js) format+=("$file"); lint+=("$file") ;;
+		*.css) format+=("$file") ;;
+		*.yml|*.yaml|*.json) format+=("$file"); config+=("$file") ;;
 	esac
+
+	[[ "$file" == src/panel/* ]] && build=true
 done < <(git diff --cached --name-only --diff-filter=ACMR)
 
 # Format PHP files via Composer and re-stage
 if [[ ${#php[@]} -gt 0 ]]; then
-	echo "### PHP"
+	echo
+	echo "◐ Formatting ${#php[@]} PHP file(s)…"
 	composer csfix
 	git add "${php[@]}"
 fi
 
-# Format & lint frontend/YAML files via pnpm scripts and re-stage
-if [[ ${#frontend[@]} -gt 0 ]]; then
-	echo "### Frontend"
-	pnpm format "${frontend[@]}"
-	pnpm lint:fix "${frontend[@]}"
-	git add "${frontend[@]}"
+# Format & lint frontend files via pnpm scripts and re-stage
+if [[ ${#format[@]} -gt 0 ]]; then
+	echo
+	echo "◐ Formatting ${#format[@]} file(s)…"
+	pnpm format "${format[@]}"
+	[[ ${#lint[@]} -gt 0 ]] && pnpm lint:fix "${lint[@]}"
+	git add "${format[@]}"
 fi
 
-# Validate YAML syntax via Composer (until Oxlint supports YAML natively)
-if [[ ${#yaml[@]} -gt 0 ]]; then
-	echo "### YAML"
-	composer yamllint
+# Validate YAML & JSON syntax via Composer (until Oxlint supports them natively)
+if [[ ${#config[@]} -gt 0 ]]; then
+	echo
+	echo "◐ Validating ${#config[@]} config file(s)…"
+	composer yamllint -- "${config[@]}"
+fi
+
+# Rebuild Panel bundle when Panel source files changed
+if [[ "$build" == true ]]; then
+	echo
+	echo "◐ Building Panel bundle…"
+	pnpm build
+	for dist in index.js index.css; do
+		[[ -f "$dist" ]] && git add "$dist"
+	done
 fi
