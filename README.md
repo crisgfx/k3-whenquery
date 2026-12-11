@@ -317,7 +317,7 @@ pnpm build              # Build production assets
 Originally created by [Roman Steiner](https://github.com/rasteiner) as [`rasteiner/k3-whenquery`](https://github.com/rasteiner/k3-whenquery).  
 Thank You for creating this plugin and passing it on so it can continue to be maintained!
 
-Maintained for Kirby 6+ by [Cris](https://github.com/crisgfx).
+Maintained for Kirby 6+ by [Cris](https://github.com/crisgfx).  
 Banner created with [Kirby Pixels](https://pixels.getkirby.com/).
 
 ## License
