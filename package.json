@@ -12,7 +12,8 @@
 		"lint": "oxlint --type-aware",
 		"lint:fix": "oxlint --type-aware --fix",
 		"test": "vitest run",
-		"prepare": "git config core.hooksPath scripts"
+		"prepare": "git config core.hooksPath scripts",
+		"release": "bash scripts/release.sh"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.11",
