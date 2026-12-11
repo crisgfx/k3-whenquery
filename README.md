@@ -2,7 +2,7 @@
 
 # WhenQuery
 
-Extended when conditions for Kirby Panel fields.
+Extended when conditions for [Kirby](https://getkirby.com) Panel fields.
 
 ## Requirements
 
@@ -12,10 +12,6 @@ Extended when conditions for Kirby Panel fields.
 > For Kirby 3-5, use version [`0.5`](https://github.com/rasteiner/k3-whenquery).
 
 ## Installation
-
-### Download
-
-Download and copy this repository to `site/plugins/whenquery`.
 
 ### Composer
 
@@ -35,8 +31,8 @@ Download or clone this repository into `site/plugins/whenquery`.
 
 ## Use
 
-Add a `whenQuery` property to your fields and sections.  
-The expression in this query will be evaluated in real time in the browser to **hide** the section or field when it evaluates to a *falsy* value. 
+Add a `whenQuery` property to your fields.  
+The expression in this query will be evaluated in real time in the browser to **hide** the field when it evaluates to a *falsy* value. 
 
 ```yml
 title: Woofler page
@@ -319,7 +315,10 @@ pnpm build              # Build production assets
 ## Credits
 
 Originally created by [Roman Steiner](https://github.com/rasteiner) as [`rasteiner/k3-whenquery`](https://github.com/rasteiner/k3-whenquery).  
+Thank You for creating this plugin and passing it on so it can continue to be maintained!
+
 Maintained for Kirby 6+ by [Cris](https://github.com/crisgfx).
+Banner created with [Kirby Pixels](https://pixels.getkirby.com/).
 
 ## License
 
