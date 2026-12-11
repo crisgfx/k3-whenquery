@@ -1,5 +1,5 @@
 import { whenQueryPlugin } from "./whenquery";
 
-window.panel.plugin("rasteiner/whenquery", {
+window.panel.plugin("crisgfx/whenquery", {
 	use: [whenQueryPlugin]
 });
